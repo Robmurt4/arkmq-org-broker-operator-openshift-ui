@@ -68,18 +68,18 @@ test.describe('Certificate Management E2E', () => {
     console.log('\n📦 Step 2: Creating test namespace...');
     createNamespace(TEST_NAMESPACE);
 
-    // Step 3: Create BrokerService certificates
-    console.log('\n📦 Step 3: Creating BrokerService certificate...');
-    const serviceCertOutput = yarn(
-      `chain-of-trust create-service-cert --name ${SERVICE_NAME} --namespace ${TEST_NAMESPACE}`,
+    // Step 3: Create control-plane certificate for the namespace
+    console.log('\n📦 Step 3: Creating control-plane certificate...');
+    const controlPlaneCertOutput = yarn(
+      `chain-of-trust create-control-plane-cert --namespace ${TEST_NAMESPACE}`,
       { timeout: 1_200_000 },
     );
-    expect(serviceCertOutput).toContain('BrokerService Certificate Created');
-    expect(serviceCertOutput).toContain(`${SERVICE_NAME}-broker-cert`);
+    expect(controlPlaneCertOutput).toContain('Control Plane Certificate Created');
+    expect(controlPlaneCertOutput).toContain('arkmq-org-broker-control-plane-cert');
 
     // Verify certificates exist
     expect(secretExists('arkmq-org-broker-manager-ca', TEST_NAMESPACE)).toBe(true);
-    expect(secretExists(`${SERVICE_NAME}-broker-cert`, TEST_NAMESPACE)).toBe(true);
+    expect(secretExists('arkmq-org-broker-control-plane-cert', TEST_NAMESPACE)).toBe(true);
 
     // Step 4: Deploy BrokerService
     console.log('\n📦 Step 4: Deploying BrokerService...');
@@ -191,7 +191,7 @@ spec:
     expect(secretNames).toContain('arkmq-org-broker-manager-ca');
     // Operator cert is in the operator namespace
     expect(secretExists('arkmq-org-broker-manager-cert', operatorNamespace)).toBe(true);
-    expect(secretNames).toContain(`${SERVICE_NAME}-broker-cert`);
+    expect(secretNames).toContain('arkmq-org-broker-control-plane-cert');
     expect(secretNames).toContain(`${APP_NAME}-app-cert`);
     expect(secretNames).toContain(`${APP_NAME}-binding-secret`);
 

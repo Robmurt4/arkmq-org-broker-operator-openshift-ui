@@ -123,13 +123,13 @@ test.describe('Prometheus Monitoring - ServiceMonitor Setup', () => {
     createNamespace(TEST_NAMESPACE);
     console.log(`✓ Namespace ${TEST_NAMESPACE} created`);
     //
-    // Create broker certificate for the test broker
-    console.log('\nStep 3: Creating broker certificate...');
-    yarn(`chain-of-trust create-service-cert --name test-broker --namespace ${TEST_NAMESPACE}`);
+    // Create control-plane certificate for the namespace
+    console.log('\nStep 3: Creating control-plane certificate...');
+    yarn(`chain-of-trust create-control-plane-cert --namespace ${TEST_NAMESPACE}`);
 
-    // Verify broker certificate was created
-    expect(secretExists('test-broker-broker-cert', TEST_NAMESPACE)).toBe(true);
-    console.log('✓ Broker certificate created');
+    // Verify control-plane certificate was created
+    expect(secretExists('arkmq-org-broker-control-plane-cert', TEST_NAMESPACE)).toBe(true);
+    console.log('✓ Control-plane certificate created');
 
     // Create Prometheus certificate
     console.log('\nStep 3a: Creating Prometheus certificate...');
