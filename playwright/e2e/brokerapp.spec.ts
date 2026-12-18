@@ -90,7 +90,7 @@ spec:
 
     // 1b. Wait for the broker pod to be ready and BrokerService to be deployed
     console.log('\nWaiting for BrokerService to be ready...');
-    await waitForPod(`${SERVICE_NAME}-ss-0`, TEST_NAMESPACE, 1800000);
+    await waitForPod(`${SERVICE_NAME}-0-0`, TEST_NAMESPACE, 1800000);
     await waitForCondition(
       'brokerservice',
       SERVICE_NAME,

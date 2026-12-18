@@ -113,7 +113,7 @@ spec:
 
     // Wait for broker pod to be running (longer timeout for CI image pulls)
     console.log('\n⏳ Waiting for broker pod to be ready...');
-    await waitForPod(`${SERVICE_NAME}-ss-0`, TEST_NAMESPACE, 1_800_000);
+    await waitForPod(`${SERVICE_NAME}-0-0`, TEST_NAMESPACE, 1_800_000);
 
     // Wait for BrokerService to be deployed
     console.log('\n⏳ Waiting for BrokerService to be deployed...');
@@ -172,7 +172,7 @@ spec:
 
     // Step 7: Verify broker is functional
     console.log('\n📦 Step 7: Verifying broker is active...');
-    const brokerLogs = kubectl(`logs ${SERVICE_NAME}-ss-0 -n ${TEST_NAMESPACE}`, {
+    const brokerLogs = kubectl(`logs ${SERVICE_NAME}-0-0 -n ${TEST_NAMESPACE}`, {
       timeout: 30000,
     });
 

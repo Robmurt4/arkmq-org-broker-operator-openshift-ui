@@ -457,7 +457,7 @@ test.describe('BrokerService List Memory Usage', () => {
     );
 
     const podPhase = kubectl(
-      `get pod ${NO_POD_SERVICE_NAME}-ss-0 -n ${METRICS_NAMESPACE} -o jsonpath='{.status.phase}'`,
+      `get pod ${NO_POD_SERVICE_NAME}-0-0 -n ${METRICS_NAMESPACE} -o jsonpath='{.status.phase}'`,
       { ignoreError: true },
     );
     expect(podPhase).not.toBe('Running');
